@@ -1,0 +1,30 @@
+﻿<Window x:Class="ProductionLogisticsApp.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Авторизация" Height="230" Width="360"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="80"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Text="Логин:" VerticalAlignment="Center"/>
+        <TextBox x:Name="LoginBox" Grid.Column="1" Margin="0,0,0,10" Height="26"/>
+
+        <TextBlock Grid.Row="1" Text="Пароль:" VerticalAlignment="Center"/>
+        <PasswordBox x:Name="PasswordBox" Grid.Row="1" Grid.Column="1" Margin="0,0,0,10" Height="26"/>
+
+        <TextBlock x:Name="ErrorText" Grid.Row="2" Grid.ColumnSpan="2"
+                   Foreground="Red" Margin="0,0,0,10"/>
+
+        <Button Grid.Row="3" Grid.ColumnSpan="2" Content="Войти"
+                Height="32" Click="LoginButton_Click"/>
+    </Grid>
+</Window>

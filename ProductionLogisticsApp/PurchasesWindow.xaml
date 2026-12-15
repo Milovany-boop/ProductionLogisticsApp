@@ -1,0 +1,39 @@
+﻿<Window x:Class="ProductionLogisticsApp.PurchasesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Закупки" Height="600" Width="1050"
+        WindowStartupLocation="CenterOwner">
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="Сохранить" Width="110" Click="Save_Click"/>
+            <Button Content="Обновить"  Width="110" Margin="8,0,0,0" Click="Refresh_Click"/>
+        </StackPanel>
+
+        <GroupBox DockPanel.Dock="Bottom" Header="Приёмка по выбранному заказу" Margin="0,10,0,0" Padding="8">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Склад:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="WarehouseBox" Width="160" Margin="6,0,12,0"
+                          DisplayMemberPath="WarehouseName" SelectedValuePath="WarehouseID"/>
+
+                <TextBlock Text="Материал:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="MaterialBox" Width="180" Margin="6,0,12,0"
+                          DisplayMemberPath="Name" SelectedValuePath="MaterialID"/>
+
+                <TextBlock Text="Принято:" VerticalAlignment="Center"/>
+                <TextBox x:Name="ReceivedBox" Width="70" Margin="6,0,12,0" Text="100"/>
+
+                <TextBlock Text="Брак:" VerticalAlignment="Center"/>
+                <TextBox x:Name="DefectBox" Width="50" Margin="6,0,12,0" Text="0"/>
+
+                <Button Content="Принять" Width="100" Click="Receive_Click"/>
+            </StackPanel>
+        </GroupBox>
+
+        <DataGrid x:Name="Grid"
+                  AutoGenerateColumns="True"
+                  CanUserAddRows="True"
+                  CanUserDeleteRows="True"
+                  AutoGeneratingColumn="Grid_AutoGeneratingColumn"
+                  AddingNewItem="Grid_AddingNewItem"/>
+    </DockPanel>
+</Window>
